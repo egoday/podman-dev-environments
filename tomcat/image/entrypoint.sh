@@ -25,5 +25,11 @@ cat <<EOF > $CATALINA_HOME/conf/tomcat-users.xml
 </tomcat-users>
 EOF
 
+# Añadimos las librerías adicionales al classpath de Tomcat
+if [ -d "$CATALINA_HOME/extra-libs" ]; then
+  echo "Añadiendo librerías adicionales al classpath de Tomcat..."
+  cp $CATALINA_HOME/extra-libs/*.jar $CATALINA_HOME/lib/
+fi
+
 # Ejecutamos el comando original de Tomcat
 exec "$@"

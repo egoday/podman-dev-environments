@@ -1,16 +1,11 @@
-# Usamos la imagen base de Java 8 que prefieres
+# Usamos la imagen base de Java 8 de Eclipse Temurin.
 FROM docker.io/library/eclipse-temurin:8-jdk-focal
 
-# Definimos argumentos para la ruta del archivo de contexto y las librerías adicionales
-ARG CONFIG_PATH=./.config
+# Definimos un argumento para la versión de Tomcat, con un valor por defecto de 8.5.99
+ARG TOMCAT_VERSION=8.5.99
 
-# Definimos la versión exacta de Tomcat 8.5.99
-ENV TOMCAT_VERSION 8.5.99
+# Definimos la variable de entorno CATALINA_HOME con la ruta de instalación de Tomcat
 ENV CATALINA_HOME /opt/apache-tomcat-$TOMCAT_VERSION
-
-# Creamos el usuario y grupo para ejecutar Tomcat con id 1000 y gid 1000
-RUN groupadd -r tomcat -g 1000
-RUN useradd -r -g tomcat -u 1000 tomcat
 
 # Descargamos unzip para descomprimir Tomcat
 RUN apt-get update
@@ -29,14 +24,8 @@ RUN unzip apache-tomcat-$TOMCAT_VERSION.zip
 # Eliminamos el archivo ZIP de Tomcat para ahorrar espacio
 RUN rm apache-tomcat-$TOMCAT_VERSION.zip
 
-# Copiamos las librerias adicionales a la carpeta lib de Tomcat
-COPY ${CONFIG_PATH}/lib/ $CATALINA_HOME/lib/
-
 # Damos permisos de ejecución al script de arranque de Tomcat
 RUN chmod +x $CATALINA_HOME/bin/catalina.sh
-
-# Cambiamos el propietario de los archivos de Tomcat al usuario tomcat
-RUN chown -R tomcat:tomcat $CATALINA_HOME
 
 # Copiamos el script de entrypoint al contenedor
 COPY entrypoint.sh /entrypoint.sh
@@ -46,9 +35,6 @@ RUN chmod +x /entrypoint.sh
 
 # Establecemos el directorio de trabajo en el directorio de Tomcat
 WORKDIR $CATALINA_HOME
-
-# Cambiamos al usuario tomcat para ejecutar Tomcat con ese usuario
-USER tomcat
 
 # Exponemos el puerto estándar
 EXPOSE 8080

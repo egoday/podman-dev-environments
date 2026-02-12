@@ -8,9 +8,10 @@ services:
     environment:
       - TOMCAT_USER=${TOMCAT_USER}
       - TOMCAT_PASS=${TOMCAT_PASS}
-      - CATALINA_OPTS=${MEM_ARGS} ${ENV_ARGS} ${AMTEGA_ARGS} ${TOMCAT_DEBUG_OPTS} ${JKS_ARGS}
+      - CATALINA_OPTS=${MEM_ARGS} ${ENV_ARGS} ${DEBUG_ARGS} ${JKS_ARGS} ${APPS_ARGS}
     volumes:
-      - ${WORK}:/work:Z
-      - ${CODE}:/code:Z
       - ${CATALINA_HOME_CONF_CONTEXT_XML}:/opt/apache-tomcat-8.5.99/conf/context.xml:Z
       - ${CATALINA_HOME_CONF_CATALINA_LOCALHOST}:/opt/apache-tomcat-8.5.99/conf/Catalina/localhost:Z
+      - ${CATALINA_HOME_LIB}:/opt/apache-tomcat-8.5.99/extra-libs:Z
+      - ${CODE}:/code:Z
+      - ${SHARED}:/shared:Z
