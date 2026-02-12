@@ -1,0 +1,14 @@
+# Usamos la imagen base de WebLogicServer 10.3.6 de Vulhub, que ya incluye Java 6 y WebLogic Server preinstalados.
+FROM vulhub/weblogic:10.3.6.0-2017
+
+# Copiamos el script de entrypoint al contenedor
+COPY entrypoint.sh /entrypoint.sh
+
+# Damos permisos de ejecución al script de entrypoint
+RUN chmod +x /entrypoint.sh
+
+# Definimos el punto de entrada para ejecutar el script de entrypoint
+ENTRYPOINT ["/entrypoint.sh"]
+
+# Definimos el comando por defecto para ejecutar el script de arranque de WebLogic Server
+CMD ["startWebLogic.sh"]
