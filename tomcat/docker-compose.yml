@@ -11,3 +11,5 @@ services:
     volumes:
       - ${WORK}:/work:Z
       - ${CODE}:/code:Z
+      - ${CATALINA_HOME_CONF_CONTEXT_XML}:/opt/apache-tomcat-8.5.99/conf/context.xml:Z
+      - ${CATALINA_HOME_CONF_CATALINA_LOCALHOST}:/opt/apache-tomcat-8.5.99/conf/Catalina/localhost:Z

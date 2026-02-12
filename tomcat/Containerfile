@@ -2,7 +2,7 @@
 FROM docker.io/library/eclipse-temurin:8-jdk-focal
 
 # Definimos argumentos para la ruta del archivo de contexto y las librerías adicionales
-ARG CONFIG_PATH=./config
+ARG CONFIG_PATH=./.config
 
 # Definimos la versión exacta de Tomcat 8.5.99
 ENV TOMCAT_VERSION 8.5.99
@@ -31,9 +31,6 @@ RUN rm apache-tomcat-$TOMCAT_VERSION.zip
 
 # Copiamos las librerias adicionales a la carpeta lib de Tomcat
 COPY ${CONFIG_PATH}/lib/ $CATALINA_HOME/lib/
-
-# Sobrescribimos context.xml con el personalizado
-COPY ${CONFIG_PATH}/context.xml $CATALINA_HOME/conf/context.xml
 
 # Damos permisos de ejecución al script de arranque de Tomcat
 RUN chmod +x $CATALINA_HOME/bin/catalina.sh
