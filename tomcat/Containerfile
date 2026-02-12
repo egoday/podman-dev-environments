@@ -1,0 +1,63 @@
+# Usamos la imagen base de Java 8 que prefieres
+FROM docker.io/library/eclipse-temurin:8-jdk-focal
+
+# Definimos argumentos para la ruta del archivo de contexto y las librerías adicionales
+ARG CONFIG_PATH=./config
+
+# Definimos la versión exacta de Tomcat 8.5.99
+ENV TOMCAT_VERSION 8.5.99
+ENV CATALINA_HOME /opt/apache-tomcat-$TOMCAT_VERSION
+
+# Creamos el usuario y grupo para ejecutar Tomcat con id 1000 y gid 1000
+RUN groupadd -r tomcat -g 1000
+RUN useradd -r -g tomcat -u 1000 tomcat
+
+# Descargamos unzip para descomprimir Tomcat
+RUN apt-get update
+RUN apt-get install -y unzip less nano
+RUN apt-get clean
+
+# Copiamos el archivo ZIP de Tomcat al contenedor
+COPY apache-tomcat-$TOMCAT_VERSION.zip /opt/
+
+# Nos situamos en opt para descomprimir Tomcat
+WORKDIR /opt
+
+# Descomprimimos Tomcat
+RUN unzip apache-tomcat-$TOMCAT_VERSION.zip
+
+# Eliminamos el archivo ZIP de Tomcat para ahorrar espacio
+RUN rm apache-tomcat-$TOMCAT_VERSION.zip
+
+# Copiamos las librerias adicionales a la carpeta lib de Tomcat
+COPY ${CONFIG_PATH}/lib/ $CATALINA_HOME/lib/
+
+# Sobrescribimos context.xml con el personalizado
+COPY ${CONFIG_PATH}/context.xml $CATALINA_HOME/conf/context.xml
+
+# Damos permisos de ejecución al script de arranque de Tomcat
+RUN chmod +x $CATALINA_HOME/bin/catalina.sh
+
+# Cambiamos el propietario de los archivos de Tomcat al usuario tomcat
+RUN chown -R tomcat:tomcat $CATALINA_HOME
+
+# Copiamos el script de entrypoint al contenedor
+COPY entrypoint.sh /entrypoint.sh
+
+# Damos permisos de ejecución al script de entrypoint
+RUN chmod +x /entrypoint.sh
+
+# Establecemos el directorio de trabajo en el directorio de Tomcat
+WORKDIR $CATALINA_HOME
+
+# Cambiamos al usuario tomcat para ejecutar Tomcat con ese usuario
+USER tomcat
+
+# Exponemos el puerto estándar
+EXPOSE 8080
+
+# Definimos el punto de entrada para ejecutar el script de entrypoint
+ENTRYPOINT ["/entrypoint.sh"]
+
+# Definimos el comando por defecto para ejecutar Tomcat en modo run
+CMD ["/opt/apache-tomcat-8.5.99/bin/catalina.sh", "run"]
