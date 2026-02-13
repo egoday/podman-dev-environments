@@ -1,3 +1,4 @@
+name: tomcat-8.5.99-dev
 services:
   tomcat-app:
     image: egoday-tomcat8:8.5.99
