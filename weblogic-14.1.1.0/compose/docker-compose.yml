@@ -1,0 +1,15 @@
+name: weblogic-14.1.1.0-dev
+services:
+  weblogic:
+    image: egoday-weblogic:14.1.1.0
+    ports:
+      - "7001:7001"
+      - "9002:9002"
+      - "8787:8787"
+    volumes:
+      - ${WEBLOGIC_EXTRA_LIBS}:/extra-libs:Z
+      - ${WEBLOGIC_DATASOURCES}:/datasources:Z
+      - ${SHARED}:/shared:Z
+    container_name: weblogic
+    environment:
+      - USER_MEM_ARGS=${MEM_ARGS} ${ENV_ARGS} ${DEBUG_ARGS} ${JKS_ARGS} ${APPS_ARGS}

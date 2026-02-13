@@ -1,0 +1,23 @@
+# Usamos la imagen base de WebLogic Server
+FROM container-registry.oracle.com/middleware/weblogic:14.1.1.0-dev-11
+
+# Añadimos fichero de properties con el password del usuario weblogic
+COPY domain.properties /u01/oracle/properties/domain.properties
+
+# Creamos el dominio de WebLogic Server
+RUN /u01/oracle/oracle_common/common/bin/wlst.sh -loadProperties /u01/oracle/properties/domain.properties /u01/oracle/create-wls-domain.py
+
+# Establecemos el usuario root para realizar las operaciones de copia y permisos
+USER root
+
+# Copiamos el script de entrypoint al contenedor
+COPY entrypoint.sh /entrypoint.sh
+
+# Damos permisos de ejecución al script de entrypoint
+RUN chmod +x /entrypoint.sh
+
+# Definimos el punto de entrada para ejecutar el script de entrypoint
+ENTRYPOINT ["/entrypoint.sh"]
+
+# Definimos el comando por defecto para ejecutar el script de arranque de WebLogic Server
+CMD ["/u01/oracle/user_projects/domains/base_domain/bin/startWebLogic.sh"]
