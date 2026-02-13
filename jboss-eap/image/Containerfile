@@ -1,0 +1,49 @@
+# Usamos una imagen base de Java 8 (Eclipse Temurin)
+FROM eclipse-temurin:8-jdk-focal
+
+# Argumento para la versión de JBoss (puede ser sobrescrito al construir la imagen)
+ARG JBOSS_VERSION=7.2.0
+
+# Establecemos una variable de entorno para el directorio de JBoss
+ENV JBOSS_HOME /opt/jboss
+
+# Instalación de dependencias básicas
+RUN apt-get update
+RUN apt-get install -y unzip curl ca-certificates less nano mc
+RUN apt-get clean
+
+# Copiamos el archivo zip de JBoss al contenedor
+COPY jboss-eap-${JBOSS_VERSION}.zip /tmp/
+
+# Nos situamos en el directorio de trabajo
+WORKDIR /tmp
+
+# Descomprimimos el archivo zip de JBoss
+RUN unzip jboss-eap-${JBOSS_VERSION}.zip -d extracted/
+
+# Eliminamos el archivo zip para ahorrar espacio
+RUN rm jboss-eap-${JBOSS_VERSION}.zip
+
+# Movemos el contenido descomprimido al directorio de JBoss
+RUN mv extracted/* ${JBOSS_HOME}
+
+# Limpiamos el directorio temporal
+RUN rm -rf extracted
+
+# Copiamos el script de entrada al contenedor
+COPY entrypoint.sh /
+
+# Damos permisos de ejecución al script de entrada
+RUN chmod +x /entrypoint.sh
+
+# Establecemos el directorio de trabajo a JBOSS_HOME
+WORKDIR ${JBOSS_HOME}
+
+# Exponer puertos (8080: HTTP, 9990: Consola de administración)
+EXPOSE 8080 9990
+
+# Definimos el script como ENTRYPOINT
+ENTRYPOINT ["/entrypoint.sh"]
+
+# El CMD se pasa como argumento al script (gracias al "$@" en el .sh)
+CMD ["/opt/jboss/bin/standalone.sh", "-b", "0.0.0.0", "-bmanagement", "0.0.0.0"]

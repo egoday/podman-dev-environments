@@ -1,0 +1,18 @@
+name: jboss-eap-7.2.0-dev
+services:
+  jboss-eap:
+    image: egoday-jboss-eap:7.2.0
+    container_name: jboss-eap
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+      - "8787:8787"
+    environment:
+      - JBOSS_USER=${JBOSS_USER}
+      - JBOSS_PASS=${JBOSS_PASS}
+      - JAVA_OPTS=${MEM_ARGS} ${ENV_ARGS} ${DEBUG_ARGS} ${JKS_ARGS} ${APPS_ARGS} ${JBOSS_ARGS}
+    volumes:
+      - ${CODE}:/code:Z
+      - ${SHARED}:/shared:Z
+      - ${CUSTOM_MODULES}:/custom-modules:Z
+      - ${STANDALONE_CONFIG}:/opt/jboss/standalone/configuration/standalone.xml:Z
