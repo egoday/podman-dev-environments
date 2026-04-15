@@ -1,7 +1,7 @@
 name: weblogic-10.3.6-dev
 services:
   weblogic:
-    image: egoday-weblogic:10.3.6
+    image: egoday-weblogic10:10.3.6
     ports:
       - "7001:7001"
       - "9002:9002"
@@ -10,6 +10,6 @@ services:
       - ${WEBLOGIC_EXTRA_LIBS}:/extra-libs:Z
       - ${WEBLOGIC_DATASOURCES}:/datasources:Z
       - ${SHARED}:/shared:Z
-    container_name: weblogic
+    container_name: weblogic10
     environment:
       - USER_MEM_ARGS=${MEM_ARGS} ${ENV_ARGS} ${DEBUG_ARGS} ${JKS_ARGS} ${APPS_ARGS}

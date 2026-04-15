@@ -4,7 +4,7 @@ usage() {
   echo "Uso: $0 [--image-name <nombre_de_la_imagen>] [--help]"
   echo ""
   echo "Opciones:"
-  echo " --image-name Nombre de la imagen a construir (por defecto 'egoday-weblogic:10.3.6')."
+  echo " --image-name Nombre de la imagen a construir (por defecto 'egoday-weblogic10:10.3.6')."
   echo " -h, --help Mostrar esta ayuda."
 }
 
@@ -21,7 +21,7 @@ fi
 
 eval set -- "$OPTIONS"
 
-IMAGE_NAME="egoday-weblogic:10.3.6"
+IMAGE_NAME="egoday-weblogic10:10.3.6"
 
 while true; do
   case "$1" in
