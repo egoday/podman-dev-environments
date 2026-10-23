@@ -10,6 +10,13 @@ if [ -d "/extra-libs" ]; then
     cp /extra-libs/*.jar $BASE_DOMAIN/lib/
 fi
 
+# Copiamos almacenes SSL
+
+echo "Copiando almacenes SSL"
+
+cp /shared/trust/DemoTrust.jks $WLS_HOME/wlserver/server/lib/
+cp /shared/trust/DemoIdentity.jks $BASE_DOMAIN/security/
+
 # Aplicar configuración de DataSources usando WLST
 if [ -d "/datasources" ]; then
     for ds_file in /datasources/*.py; do

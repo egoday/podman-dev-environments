@@ -4,6 +4,7 @@ services:
     image: egoday-weblogic:14.1.1.0
     ports:
       - "7001:7001"
+      - "7002:7002"
       - "9002:9002"
       - "8787:8787"
     volumes:
