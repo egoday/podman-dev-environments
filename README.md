@@ -17,9 +17,14 @@ Edita las tres rutas de `.env`: deben apuntar a directorios existentes,
 legibles por el usuario `oracle` del contenedor. Los directorios de librerías
 adicionales (`.jar`) y datasources (scripts WLST `.py`) pueden estar vacíos.
 Si necesitas un almacén de confianza para las aplicaciones, configura
-`JKS_ARGS`. El dominio genera sus propios almacenes de demostración PKCS#12;
+`JKS_ARGS`. El dominio genera sus propios almacenes de demostración PKCS#12.
+En cada arranque, la identidad de demostración se regenera para el hostname
+actual del contenedor, conservando la CA del dominio para evitar el aviso
+`BEA-090504` causado por el hostname temporal de construcción de la imagen;
 puedes sustituirlos con `DemoIdentity.p12` y `DemoTrust.p12` en
 `$SHARED/trust`.
+Si aportas `DemoIdentity.p12`, no se regenera: su certificado debe incluir el
+hostname utilizado para las conexiones SSL.
 
 ```sh
 podman-compose up -d
