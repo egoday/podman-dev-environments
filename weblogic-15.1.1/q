@@ -1,0 +1,6 @@
+==> (lesspipe 2.28) directory: showing the output of ls -lA --color=auto image/
+total 16
+-rwxr-xr-x. 1 egoday egoday  869 dic 14 22:25 build.sh
+-rw-r--r--. 1 egoday egoday 1004 dic 14 22:31 Containerfile
+-rw-r--r--. 1 egoday egoday   38 dic 14 22:24 domain.properties
+-rw-r--r--. 1 egoday egoday  762 dic 14 22:24 entrypoint.sh

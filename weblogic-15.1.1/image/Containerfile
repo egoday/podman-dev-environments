@@ -1,0 +1,17 @@
+# Usamos la imagen oficial de WebLogic Server con JDK 21
+FROM container-registry.oracle.com/middleware/weblogic:15.1.1.0-generic-jdk21-ol9
+
+# Creamos el dominio de desarrollo con el script WLST de la imagen base
+ENV DOMAIN_HOME=/u01/oracle/user_projects/domains/base_domain \
+    PRODUCTION_MODE=dev
+COPY --chown=oracle:root domain.properties /u01/oracle/properties/domain.properties
+RUN /u01/oracle/oracle_common/common/bin/wlst.sh \
+    -loadProperties /u01/oracle/properties/domain.properties /u01/oracle/create-wls-domain.py \
+    && test -f "$DOMAIN_HOME/config/config.xml" \
+    && mkdir -p "$DOMAIN_HOME/lib" "$DOMAIN_HOME/servers/$ADMIN_NAME/security" \
+    && cp /u01/oracle/properties/domain.properties "$DOMAIN_HOME/servers/$ADMIN_NAME/security/boot.properties" \
+    && chmod 600 "$DOMAIN_HOME/servers/$ADMIN_NAME/security/boot.properties"
+
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/u01/oracle/user_projects/domains/base_domain/bin/startWebLogic.sh"]

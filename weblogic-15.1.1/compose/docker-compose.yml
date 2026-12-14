@@ -1,0 +1,15 @@
+name: weblogic-15.1.1.0-dev
+services:
+  weblogic:
+    image: localhost/egoday-weblogic:15.1.1.0
+    ports:
+      - "127.0.0.1:7001:7001"
+      - "127.0.0.1:7002:7002"
+      - "127.0.0.1:9002:9002"
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - "${WEBLOGIC_EXTRA_LIBS}:/extra-libs:Z"
+      - "${WEBLOGIC_DATASOURCES}:/datasources:Z"
+      - "${SHARED}:/shared:Z"
+    environment:
+      USER_MEM_ARGS: "${MEM_ARGS} ${ENV_ARGS} ${DEBUG_ARGS} ${JKS_ARGS} ${APPS_ARGS}"
